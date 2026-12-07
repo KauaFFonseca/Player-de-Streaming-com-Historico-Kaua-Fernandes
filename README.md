@@ -2,7 +2,7 @@
 
 Projeto desenvolvido para a **Prova Prática 2** da disciplina de **Estrutura de Dados** (Prof. Jean Nunes — IDP), aplicando uma **Lista Dinâmica Duplamente Encadeada (LDDE)** em C a um player de música com navegação bidirecional e integração Web via **CPython (`ctypes`)**.
 
-- **Aluno:** Kauã Fernandes da Fonseca de Oliveira
+- **Aluno:** Kauã Fernandes da Fonseca de Oliveira -25201120
 - **Estrutura de Dados:** Lista Dinâmica Duplamente Encadeada (LDDE) com struct descritora
 - **Aplicação Prática:** Player de Streaming com Playlist Interativa (avançar, voltar, seleção direta e remoção dinâmica)
 - **Modalidades Implementadas:** Modalidade 1 (CLI em C) + Modalidade 2 / Desafio Extra (Interface Web em Python/Flask + CPython)
