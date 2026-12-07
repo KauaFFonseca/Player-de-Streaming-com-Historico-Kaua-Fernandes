@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Player LDDE — Motor C + Python</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Player de Streaming — Playlist LDDE</h1>
+      <p style="color: var(--muted); font-size: 13px; margin-top: 3px;">
+        Motor em C (Lista Dinâmica Duplamente Encadeada) + Python/Flask via <code>ctypes</code>
+      </p>
+    </div>
+    <span class="badge" id="contador">0 músicas na memória</span>
+  </header>
+
+  <!-- PARTE SUPERIOR: PLAYER EM DESTAQUE + PLAYLIST COMPACTA -->
+  <div class="hero-grid">
+    <div class="card player-card">
+      <div class="player-bg" id="player-bg"></div>
+      <div class="player-content">
+        <div class="cover-wrap">
+          <img id="cover-img" alt="Capa do álbum">
+          <div class="cover-placeholder" id="cover-placeholder">🎵</div>
+        </div>
+
+        <div class="track-info">
+          <small id="status-label">TOCANDO AGORA</small>
+          <h2 id="atual-titulo">Playlist vazia</h2>
+          <p id="atual-artista">Adicione uma música abaixo</p>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="bar-bg" onclick="seekProgress(event)">
+            <div class="bar-fill" id="bar-fill"></div>
+          </div>
+          <div class="time-row">
+            <span id="tempo-atual">0:00</span>
+            <span id="tempo-total">0:00</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn-sec btn-icon" id="btn-ant" title="Anterior / Reiniciar (> 5s)" onclick="voltarOuReiniciar()">⏮</button>
+          <button class="btn-play-main" id="btn-play" title="Play / Pause" onclick="togglePlay()">▶</button>
+          <button class="btn-sec btn-icon" id="btn-prox" title="Próxima (atual->prox)" onclick="navegar('/api/avancar', 'atual = atual->prox')">⏭</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAYLIST COMPACTA À DIREITA -->
+    <div class="card playlist-card">
+      <div class="playlist-header">
+        <div>
+          <h3 style="font-size: 16px;">Raio-X da Playlist (LDDE)</h3>
+          <p style="color: var(--muted); font-size: 12px; margin-top: 2px;">
+            Clique na faixa para mover <code>atual</code>
+          </p>
+        </div>
+        <button class="btn-danger" onclick="limpar()">Limpar (free)</button>
+      </div>
+      <div class="node-list" id="lista"></div>
+    </div>
+  </div>
+
+  <!-- PARTE INFERIOR: ADICIONAR MÚSICA + LOG -->
+  <div class="bottom-grid">
+    <div class="card">
+      <h3>Adicionar Música (malloc)</h3>
+      <p style="color: var(--muted); font-size: 13px; margin-top: 4px;">
+        A capa, a prévia de áudio e a duração são buscadas automaticamente.
+      </p>
+      <div class="form-group">
+        <input type="text" id="titulo" placeholder="Título da música (ex: Mona Lisa)">
+        <input type="text" id="artista" placeholder="Artista (ex: Dominic Fike)">
+        <div class="btn-row">
+          <button class="btn-primary" onclick="inserir('inicio')">+ Inserir no Início</button>
+          <button class="btn-red" onclick="inserir('final')">+ Inserir no Final</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Log de Operações em C</h3>
+      <p style="color: var(--muted); font-size: 13px; margin-top: 4px;">
+        Histórico de chamadas à biblioteca C via <code>ctypes</code>.
+      </p>
+      <div class="log" id="log"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
