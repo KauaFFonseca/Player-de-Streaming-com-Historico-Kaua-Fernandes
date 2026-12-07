@@ -50,7 +50,7 @@ async function buscarMidia(titulo, artista) {
     const q = encodeURIComponent(`${titulo} ${artista}`);
     const res = await fetch(`https://itunes.apple.com/search?term=${q}&media=music&limit=1`);
     const { results } = await res.json();
-    const item = results?.[0];ç
+    const item = results?.[0];
 
     if (item) {
       mediaCache[key] = {
@@ -203,7 +203,7 @@ function voltarOuReiniciar() {
   }
 }
 
-// Busca a mídia no iTunes, bloqueia duplicatas e insere a faixa na LDDE
+// Busca a mídia no iTunes, bloqueia musicas duplicadas e insere a faixa na LDDE
 async function inserir(posicao) {
   const titulo = document.getElementById('titulo').value.trim();
   const artista = document.getElementById('artista').value.trim();
